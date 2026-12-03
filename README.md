@@ -67,5 +67,5 @@ MIT
 
 1. Bump `version` in `package.json` and commit.
 2. Tag and push: `git tag v0.1.0 && git push --tags`.
-3. The **Publish to npm** GitHub Action lints, builds, tests and runs `npm publish --provenance`. It needs either an `NPM_TOKEN` repository secret (npm granular access token with publish rights) or npm trusted publishing configured for this repo and the `publish.yml` workflow.
+3. The **Publish to npm** GitHub Action lints, builds, tests and runs `npm run release` (the n8n CLI publishes with provenance). It needs either an `NPM_TOKEN` repository secret (npm granular access token with publish rights) or npm trusted publishing configured for this repo and the `publish.yml` workflow.
 4. After the first release, submit the package for verification in the n8n Creator Portal so it appears on n8n Cloud.
