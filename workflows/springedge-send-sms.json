@@ -1,0 +1,248 @@
+{
+  "name": "Spring Edge - Send SMS",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2e0f7a56-bd62-4b8b-9b73-db534416d12f",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b50175d-0fe0-4238-b40b-c04a4508a830",
+              "name": "apikey",
+              "value": "PASTE_SPRING_EDGE_API_KEY_HERE",
+              "type": "string"
+            },
+            {
+              "id": "17b90780-afc2-479c-944f-a7a0d3d650e0",
+              "name": "sender",
+              "value": "SEDEMO",
+              "type": "string"
+            },
+            {
+              "id": "486f3ddc-e9a7-48f5-bd47-04c375a3aed0",
+              "name": "to",
+              "value": "919876543210",
+              "type": "string"
+            },
+            {
+              "id": "f26c354b-25af-4052-a0d5-f204131bdb89",
+              "name": "message",
+              "value": "Hello {#var#}, This is a {#var#} message from spring edge.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "91f1ce6d-376a-47d5-a2a4-d9fed17e33d3",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Replace the apikey placeholder (or use an expression such as {{ $env.SPRINGEDGE_API_KEY }} on self-hosted). The message must match an approved DLT template exactly; fill the {#var#} slots with real values.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://web.springedge.com/api/web/send",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.apikey }}"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "sender",
+              "value": "={{ $json.sender }}"
+            },
+            {
+              "name": "to",
+              "value": "={{ $json.to }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $json.message }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "fed4d454-e813-4a4b-bdb6-5c53cb04e165",
+      "name": "Send SMS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0d7aef6d-318d-4406-98eb-95f69928c750",
+              "leftValue": "={{ !!$json.error || ($json.groupID === undefined) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "025a3037-5cb1-4ead-b6b5-e1ab45833c35",
+      "name": "Has error?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "=Spring Edge: {{ $json.error || $json.data || JSON.stringify($json) }}"
+      },
+      "id": "a172124c-4d68-48e6-bb7a-35f65e30f4a2",
+      "name": "Stop and Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "21f0af85-754c-4f86-91ae-98cedbd3d550",
+              "name": "groupID",
+              "value": "={{ $json.groupID }}",
+              "type": "string"
+            },
+            {
+              "id": "5b0bb435-b398-4412-8b44-dcd1e56bdb96",
+              "name": "MessageIDs",
+              "value": "={{ $json.MessageIDs }}",
+              "type": "string"
+            },
+            {
+              "id": "518bfe5b-d9c6-4261-aad5-c3271eec04ff",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "66d798a2-efe7-4330-9b20-9f98b085e070",
+      "name": "Sent",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Send SMS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send SMS": {
+      "main": [
+        [
+          {
+            "node": "Has error?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has error?": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}

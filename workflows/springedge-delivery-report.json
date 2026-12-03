@@ -1,0 +1,90 @@
+{
+  "name": "Spring Edge - Delivery Report",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "springedge-dlr",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "985e864e-a078-4ad5-8081-767ff6e35acf",
+      "name": "Spring Edge callback",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4c52b6e0-bc35-4f60-b22d-aad22d5a750a",
+      "notes": "Activate the workflow, copy the Production URL and pass it as callbackurl in web/send.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4a498dd3-a3e5-472d-9faf-1bf66ee1136d",
+              "name": "status",
+              "value": "={{ $json.query.status }}",
+              "type": "string"
+            },
+            {
+              "id": "c9fe80a6-f61d-4e75-a88b-6d79fc522f9f",
+              "name": "label",
+              "value": "={{ $json.query.label }}",
+              "type": "string"
+            },
+            {
+              "id": "2bd42890-2f5c-4694-8aac-cfa85d3dbb81",
+              "name": "recipient",
+              "value": "={{ $json.query.recipient }}",
+              "type": "string"
+            },
+            {
+              "id": "3ff45fdc-5f68-4d38-af9a-b34ab07d55c7",
+              "name": "messageid",
+              "value": "={{ $json.query.messageid }}",
+              "type": "string"
+            },
+            {
+              "id": "b50f22e3-e1e3-4e27-929a-253584928775",
+              "name": "receivedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3532b6b1-bab6-4858-86b5-780dddfeab36",
+      "name": "Delivery report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Spring Edge callback": {
+      "main": [
+        [
+          {
+            "node": "Delivery report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": []
+}
