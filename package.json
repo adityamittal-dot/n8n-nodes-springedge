@@ -55,5 +55,8 @@
 	},
 	"bugs": {
 		"url": "https://github.com/adityamittal-dot/n8n-nodes-springedge/issues"
+	},
+	"publishConfig": {
+		"access": "public"
 	}
 }
