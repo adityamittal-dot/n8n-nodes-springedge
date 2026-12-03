@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-springedge",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Spring Edge SMS: send DLT SMS, check delivery status, balance, sender headers and templates, plus a delivery report trigger",
 	"license": "MIT",
 	"homepage": "https://www.springedge.com",

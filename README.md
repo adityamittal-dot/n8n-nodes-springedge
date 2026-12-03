@@ -5,6 +5,8 @@ n8n community nodes for [Spring Edge](https://www.springedge.com) SMS (India, DL
 - **Spring Edge** node: send SMS, check delivery status, balance, sender headers and DLT templates.
 - **Spring Edge Delivery Trigger** node: receives Spring Edge delivery reports (callback URL).
 
+**Setup guide:** [Spring Edge SMS for n8n](https://docs.google.com/document/d/1-3HJjWS72wS5kAU6zHuw6_sGkE6IkrxyvoI6n97vfg0/view) (step by step, with DLT rules and troubleshooting).
+
 ## Install
 
 Self-hosted n8n: **Settings > Community Nodes > Install**, enter `n8n-nodes-springedge`, accept the risk prompt and install.
