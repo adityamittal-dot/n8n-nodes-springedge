@@ -44,6 +44,7 @@ export class SpringEdgeTrigger implements INodeType {
 				name: 'includeRaw',
 				type: 'boolean',
 				default: false,
+				required: true,
 				description: 'Whether to also output every query parameter Spring Edge sent',
 			},
 		],

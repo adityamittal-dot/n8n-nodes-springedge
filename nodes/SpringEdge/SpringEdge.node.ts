@@ -212,6 +212,7 @@ export class SpringEdge implements INodeType {
 					{ name: 'Mobile Number', value: 'mobile' },
 				],
 				default: 'messageid',
+				required: true,
 				displayOptions: { show: { resource: ['sms'], operation: ['getStatus'] } },
 			},
 			{

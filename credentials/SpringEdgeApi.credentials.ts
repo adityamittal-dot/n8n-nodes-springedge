@@ -13,7 +13,7 @@ export class SpringEdgeApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/springedge.svg', dark: 'file:../icons/springedge.dark.svg' };
 
-	documentationUrl = 'https://github.com/springedge/n8n-nodes-springedge#credentials';
+	documentationUrl = 'https://github.com/adityamittal-dot/n8n-nodes-springedge#credentials';
 
 	properties: INodeProperties[] = [
 		{
